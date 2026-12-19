@@ -1,0 +1,7 @@
+out/
+site/
+windows/bin/
+windows/obj/
+smoke-error.txt
+WaveForge-preview.png
+desktop/
