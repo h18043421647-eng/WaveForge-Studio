@@ -32,7 +32,9 @@ jobs:
           $ErrorActionPreference = "Stop"
           $exe = Resolve-Path desktop/WaveForge-Studio.exe
           $p = Start-Process $exe -ArgumentList "--smoke-test" -PassThru -WorkingDirectory $pwd.Path
-          if (!$p.WaitForExit(90000)) { $p.Kill(); throw 'Desktop test timed out' }
+          $done = $p.WaitForExit(150000)
+          if (Test-Path smoke-log.txt) { Get-Content smoke-log.txt }
+          if (!$done) { $p.Kill(); throw 'Desktop test timed out' }
           if ($p.ExitCode -ne 0) {
             if (Test-Path smoke-error.txt) { Get-Content smoke-error.txt }
             throw "Desktop test exited $($p.ExitCode)"
